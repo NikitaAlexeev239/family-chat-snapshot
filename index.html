@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Family Chat Snapshot</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4efe6;
+      --panel: #fffaf2;
+      --ink: #2b231c;
+      --muted: #7d6b59;
+      --border: #ead8bf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at top, #fff7ea, transparent 40%),
+        linear-gradient(180deg, #f7efe4 0%, var(--bg) 100%);
+      color: var(--ink);
+    }
+    .app {
+      max-width: 760px;
+      margin: 0 auto;
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: auto 1fr;
+    }
+    header {
+      padding: 18px 16px 10px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(255, 250, 242, 0.92);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    h1 {
+      margin: 0;
+      font-size: 20px;
+    }
+    .sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    #messages {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .msg {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 14px;
+      max-width: 92%;
+      box-shadow: 0 10px 22px rgba(83, 61, 25, 0.06);
+      white-space: pre-wrap;
+      line-height: 1.4;
+      align-self: flex-start;
+    }
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .empty {
+      padding: 20px;
+      color: var(--muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1 id="title">Family Chat</h1>
+      <div class="sub" id="status">Loading snapshot...</div>
+    </header>
+    <main id="messages"></main>
+  </div>
+  <script>
+    const messagesEl = document.getElementById("messages");
+    const titleEl = document.getElementById("title");
+    const statusEl = document.getElementById("status");
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function colorForAuthor(author) {
+      const palette = [
+        ["#ffd27a", "#c98a1e"],
+        ["#dceeff", "#7db1e8"],
+        ["#daf4e3", "#79be94"],
+        ["#ffe7d6", "#e3a06f"],
+        ["#ebe0ff", "#9f86dc"],
+        ["#fff0b8", "#d4ae2f"],
+        ["#dff4f4", "#6cb6b6"],
+      ];
+      let hash = 0;
+      for (let i = 0; i < author.length; i++) {
+        hash = ((hash << 5) - hash) + author.charCodeAt(i);
+        hash |= 0;
+      }
+      return palette[Math.abs(hash) % palette.length];
+    }
+
+    function formatLocalTime(value) {
+      if (!value) return "";
+      const parsed = new Date(value);
+      if (Number.isNaN(parsed.getTime())) return value;
+      return parsed.toLocaleString([], {
+        year: "2-digit",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+      });
+    }
+
+    function renderMessages(items) {
+      messagesEl.innerHTML = "";
+      if (!items.length) {
+        messagesEl.innerHTML = '<div class="empty">No messages yet</div>';
+        return;
+      }
+
+      for (const item of items) {
+        const box = document.createElement("div");
+        box.className = "msg";
+        const [background, border] = colorForAuthor(item.author || "");
+        box.style.background = background;
+        box.style.borderColor = border;
+
+        const meta = document.createElement("div");
+        meta.className = "meta";
+        meta.textContent = `${item.author} • ${formatLocalTime(item.time || "")}`;
+
+        const body = document.createElement("div");
+        body.innerHTML = escapeHtml(item.text || "");
+        box.appendChild(meta);
+        box.appendChild(body);
+        messagesEl.appendChild(box);
+      }
+    }
+
+    async function loadSnapshot() {
+      const response = await fetch("./snapshot.json", { cache: "no-store" });
+      if (!response.ok) {
+        statusEl.textContent = "Could not load snapshot";
+        return;
+      }
+      const payload = await response.json();
+      titleEl.textContent = payload.title || "Family Chat";
+      statusEl.textContent = `Snapshot updated ${formatLocalTime(payload.exported_at_utc || "")}`;
+      renderMessages(payload.messages || []);
+    }
+
+    loadSnapshot();
+  </script>
+</body>
+</html>
