@@ -1,0 +1,109 @@
+{
+  "title": "Family Chat",
+  "sender_label": "Dad",
+  "exported_at_utc": "2026-04-10T06:25:08.513573+00:00",
+  "messages": [
+    {
+      "author": "Group",
+      "text": "О класс спасибо",
+      "message_type": "text",
+      "time": "2026-04-09T20:44:40+00:00"
+    },
+    {
+      "author": "Group",
+      "text": "Я не понимаю почему он теперь не понимает, что я Никита, но это телеграм приколы",
+      "message_type": "text",
+      "time": "2026-04-09T20:45:05+00:00"
+    },
+    {
+      "author": "Telegram_to_sheets",
+      "text": "Me: test2",
+      "message_type": "text",
+      "time": "2026-04-09T20:46:38+00:00"
+    },
+    {
+      "author": "Nikita Alexeev",
+      "text": "\\unbind",
+      "message_type": "text",
+      "time": "2026-04-09T20:49:14+00:00"
+    },
+    {
+      "author": "Group",
+      "text": "но оно работает кажется, если вы напишете мыпоймем",
+      "message_type": "text",
+      "time": "2026-04-09T20:49:50+00:00"
+    },
+    {
+      "author": "Telegram_to_sheets",
+      "text": "Me: тест3",
+      "message_type": "text",
+      "time": "2026-04-09T20:50:25+00:00"
+    },
+    {
+      "author": "Group",
+      "text": "и из таблицы можно писать сюда",
+      "message_type": "text",
+      "time": "2026-04-09T20:50:48+00:00"
+    },
+    {
+      "author": "Group",
+      "text": "короче, объясняю: теперь чат дублируется в гугл-таблицу\nпотому что гугл таблицы в россии пока не закрывают\nоно туда дублирует сообщения, и оттуда тоже можно писать",
+      "message_type": "text",
+      "time": "2026-04-09T20:52:07+00:00"
+    },
+    {
+      "author": "Group",
+      "text": "https://docs.google.com/spreadsheets/d/1rlKsh57EoVumqkdBAtZHG4SKFKzQEXSeGX5tQkZAvOw/edit?usp=sharing\n\nвот по этой ссылке можно посмотреть на таблицу (папе надо нажать и подождать пока я его добавлю)",
+      "message_type": "text",
+      "time": "2026-04-09T20:53:16+00:00"
+    },
+    {
+      "author": "Telegram_to_sheets",
+      "text": "Никита: я могу  писать из гугл таблицы",
+      "message_type": "text",
+      "time": "2026-04-09T20:58:21+00:00"
+    },
+    {
+      "author": "Nikita Alexeev",
+      "text": "давайте проверим",
+      "message_type": "text",
+      "time": "2026-04-09T20:58:59+00:00"
+    },
+    {
+      "author": "Nikita Alexeev",
+      "text": "о, я стал собой!",
+      "message_type": "text",
+      "time": "2026-04-09T20:59:07+00:00"
+    },
+    {
+      "author": "Nikita Alexeev",
+      "text": "все, сейчас как я понимаю все работает, папе только надо доступ к таблице сделать",
+      "message_type": "text",
+      "time": "2026-04-09T20:59:35+00:00"
+    },
+    {
+      "author": "Telegram_to_sheets",
+      "text": "Никита: я правда сам собой говорю",
+      "message_type": "text",
+      "time": "2026-04-09T21:01:23+00:00"
+    },
+    {
+      "author": "Victoria",
+      "text": "Тест",
+      "message_type": "text",
+      "time": "2026-04-09T21:20:36+00:00"
+    },
+    {
+      "author": "НикитаТест",
+      "text": "110055",
+      "message_type": "text",
+      "time": "2026-04-09T23:28:08+00:00"
+    },
+    {
+      "author": "НикитаТест",
+      "text": "001155",
+      "message_type": "text",
+      "time": "2026-04-09T23:28:50+00:00"
+    }
+  ]
+}
